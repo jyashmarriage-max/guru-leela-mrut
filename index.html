@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="gu" data-theme="parchment">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>શ્રીગુરુલીલામૃત — ગ્રંથ વાચક (Granth Reader)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Noto+Serif+Gujarati:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Left Navigation Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Book Navigation">
+      <div class="sidebar-header">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">ॐ</span>
+          <div>
+            <h1 id="book-title-sidebar" class="brand-title">ગ્રંથ વાચક</h1>
+            <p id="book-author-sidebar" class="brand-subtitle">લોડ થઈ રહ્યું છે...</p>
+          </div>
+        </div>
+        <button id="close-sidebar-btn" class="icon-btn mobile-only" aria-label="Close navigation" title="Close">✕</button>
+      </div>
+
+      <!-- Book selector (supports multiple JSON books placed in data/ or loaded via folder picker) -->
+      <div class="sidebar-section book-selector-box">
+        <label for="book-select" class="section-label">પુસ્તક / Book</label>
+        <div class="book-select-row">
+          <select id="book-select" class="select-input" aria-label="Select book"></select>
+        </div>
+        <div class="folder-actions">
+          <label class="secondary-btn file-btn" title="Open a local folder containing JSON books">
+            <span>📁 Open Folder</span>
+            <input id="folder-input" type="file" webkitdirectory directory multiple accept=".json" hidden />
+          </label>
+          <label class="secondary-btn file-btn" title="Open one or more JSON book files">
+            <span>📄 Add JSON</span>
+            <input id="file-input" type="file" multiple accept=".json" hidden />
+          </label>
+        </div>
+      </div>
+
+      <!-- Sidebar tabs -->
+      <div class="sidebar-tabs" role="tablist">
+        <button class="tab-btn active" data-tab="toc" role="tab" aria-selected="true">અનુક્રમણિકા</button>
+        <button class="tab-btn" data-tab="bookmarks" role="tab" aria-selected="false">બુકમાર્ક <span id="bookmark-count" class="badge">0</span></button>
+      </div>
+
+      <nav id="toc-panel" class="sidebar-nav" role="tabpanel"></nav>
+      <div id="bookmarks-panel" class="sidebar-nav hidden" role="tabpanel"></div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-column">
+      <!-- Top Reading Toolbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menu-btn" class="icon-btn" aria-label="Toggle navigation" title="Menu">☰</button>
+          <div class="current-location">
+            <span id="current-section-label" class="current-section-label">શ્રીગુરુલીલામૃત</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button id="search-open-btn" class="tool-btn" title="Search book (/)">
+            <span aria-hidden="true">🔍</span>
+            <span class="hide-sm">શોધો</span>
+          </button>
+
+          <button id="footnotes-toggle-btn" class="tool-btn active" title="Toggle inline word meanings">
+            <span aria-hidden="true">અર્થ</span>
+          </button>
+
+          <div class="font-controls" aria-label="Font size controls">
+            <button id="font-dec-btn" class="icon-btn" title="Decrease font size">A−</button>
+            <button id="font-inc-btn" class="icon-btn" title="Increase font size">A+</button>
+          </div>
+
+          <button id="theme-toggle-btn" class="icon-btn" title="Switch reading theme" aria-label="Switch theme">◐</button>
+        </div>
+      </header>
+
+      <!-- Reading Progress Bar -->
+      <div class="progress-track" aria-hidden="true">
+        <div id="progress-bar" class="progress-bar"></div>
+      </div>
+
+      <!-- Content Reader Canvas -->
+      <main id="reader" class="reader" tabindex="-1">
+        <div id="loader" class="state-card">
+          <div class="spinner" aria-hidden="true"></div>
+          <p>પુસ્તક લોડ થઈ રહ્યું છે...</p>
+        </div>
+
+        <div id="fallback-loader" class="state-card hidden">
+          <h2>લોકલ ફાઇલ પસંદ કરો</h2>
+          <p>બ્રાઉઝર સીધી <code>file://</code> માંથી JSON લોડ ન કરવા દે તો નીચેથી <code>data/</code> ફોલ્ડર અથવા <code>gyankand_1-77.json</code> પસંદ કરો, અથવા ટર્મિનલમાં <code>python3 serve.py</code> ચલાવો.</p>
+          <div class="fallback-actions">
+            <label class="primary-btn file-btn">
+              <span>📁 data/ ફોલ્ડર ખોલો</span>
+              <input id="fallback-folder-input" type="file" webkitdirectory directory multiple accept=".json" hidden />
+            </label>
+            <label class="secondary-btn file-btn">
+              <span>📄 JSON ફાઇલ પસંદ કરો</span>
+              <input id="fallback-file-input" type="file" multiple accept=".json" hidden />
+            </label>
+          </div>
+        </div>
+
+        <article id="chapter-view" class="chapter-view hidden"></article>
+
+        <footer id="chapter-footer" class="chapter-footer hidden">
+          <button id="prev-chapter-btn" class="nav-btn">← પાછળ</button>
+          <span id="footer-indicator" class="footer-indicator"></span>
+          <button id="next-chapter-btn" class="nav-btn">આગળ →</button>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- Search Modal -->
+  <div id="search-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="search-modal-title">
+    <div class="modal-backdrop" id="search-backdrop"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="search-modal-title">ગ્રંથમાં શોધો</h2>
+        <button id="search-close-btn" class="icon-btn" aria-label="Close search">✕</button>
+      </div>
+      <div class="search-input-wrap">
+        <input id="search-input" type="search" placeholder="શબ્દ, દોહા નંબર, અધ્યાય અથવા અર્થ શોધો..." autocomplete="off" />
+      </div>
+      <div id="search-meta" class="search-meta"></div>
+      <div id="search-results" class="search-results"></div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
