@@ -1,8 +1,8 @@
 {
-  "name": "granth-reader",
+  "name": "shree-rang-avdhoot-sahitya",
   "version": "1.0.0",
   "private": true,
-  "description": "Granth Reader (શ્રીગુરુલીલામૃત વાચક) — web reader for structured Gujarati / Sanskrit / Hindi JSON books",
+  "description": "શ્રી રંગ અવધૂત સાહિત્ય — digital archive of the literary works of Dattavatari Sant Pujya Shree Rang Avdhoot Guru Maharaj",
   "main": "server.js",
   "scripts": {
     "dev": "node server.js",

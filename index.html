@@ -1,140 +1,332 @@
 <!DOCTYPE html>
-<html lang="gu" data-theme="parchment">
+<html lang="gu" data-theme="warm">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>શ્રીગુરુલીલામૃત — ગ્રંથ વાચક (Granth Reader)</title>
+  <title>શ્રી રંગ અવધૂત સાહિત્ય — Shree Rang Avdhoot Sahitya</title>
+  <meta name="description" content="દત્તાવતારી સંત પૂજ્ય શ્રી રંગ અવધૂત ગુરુ મહારાજના સમગ્ર સાહિત્યનો શાંત ડિજિટલ સંગ્રહ — શ્રીગુરુલીલામૃત અને આવનારા ગ્રંથો." />
+  <meta property="og:title" content="શ્રી રંગ અવધૂત સાહિત્ય" />
+  <meta property="og:description" content="દત્તાવતારી સંત પૂજ્ય શ્રી રંગ અવધૂત ગુરુ મહારાજના સમગ્ર સાહિત્યનો ડિજિટલ સંગ્રહ." />
+  <link rel="icon" href="/favicon.ico" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Noto+Serif+Gujarati:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Noto+Serif+Gujarati:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
-  <div class="app-shell">
-    <!-- Mobile backdrop -->
-    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+  <!-- HOME VIEW: Curated Sahitya Archive -->
+  <div id="home-view" class="home-view">
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a href="#/" class="site-brand">શ્રી રંગ અવધૂત સાહિત્ય</a>
 
-    <!-- Left Navigation Sidebar -->
-    <aside id="sidebar" class="sidebar" aria-label="Book Navigation">
-      <div class="sidebar-header">
-        <div class="brand">
-          <span class="brand-mark" aria-hidden="true">ॐ</span>
-          <div>
-            <h1 id="book-title-sidebar" class="brand-title">ગ્રંથ વાચક</h1>
-            <p id="book-author-sidebar" class="brand-subtitle">લોડ થઈ રહ્યું છે...</p>
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="#granths" class="site-nav-link" data-scroll="granths">ગ્રંથો</a>
+          <a href="#daily-doha" class="site-nav-link" data-scroll="daily-doha">આજનો દોહો</a>
+          <a href="#saved" class="site-nav-link" data-scroll="saved">સાચવેલું</a>
+          <a href="#about" class="site-nav-link" data-scroll="about">પરિચય</a>
+        </nav>
+
+        <div class="site-header-cta">
+          <button id="home-continue-btn" type="button" class="btn-primary">વાંચન શરૂ કરો</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="home-main">
+      <!-- Hero Split -->
+      <section class="hero-section">
+        <div class="container">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <p class="hero-kicker">દત્તાવતારી સંત પૂજ્ય શ્રી રંગ અવધૂત ગુરુ મહારાજ</p>
+              <h1 class="hero-title">સદ્ગુરુના અમૃત સાહિત્યનો શાંત ડિજિટલ સંગ્રહ</h1>
+              <p class="hero-deck">
+                શ્રીગુરુલીલામૃતથી શરૂ કરીને પૂજ્ય ગુરુ મહારાજના સમગ્ર સાહિત્યને સરળ, સુવાચ્ય અને ધ્યાનમગ્ન સ્વરૂપે એક જ સ્થાને વાંચવાનો વિનમ્ર પ્રયાસ.
+              </p>
+              <div class="hero-actions">
+                <button id="hero-read-btn" type="button" class="btn-primary">શ્રીગુરુલીલામૃત વાંચો</button>
+                <button id="hero-search-btn" type="button" class="btn-link">
+                  <span class="btn-link-icon" data-icon="search" aria-hidden="true"></span>
+                  <span>સાહિત્યમાં શોધો</span>
+                </button>
+              </div>
+            </div>
+
+            <figure class="hero-media">
+              <div class="media-frame hero-media-frame" data-fallback-label="શ્રી રંગ અવધૂત સાહિત્ય">
+                <img
+                  src="/assets/images/hero_sahitya_sanctuary.jpg"
+                  alt="પ્રાચીન હસ્તલિખિત ગ્રંથો, પ્રજ્વલિત પિત્તળનો દીવો અને મોગરાનાં ફૂલો"
+                  referrerpolicy="no-referrer"
+                  loading="eager"
+                />
+              </div>
+              <figcaption class="figure-caption">
+                અવધૂત ચિંતન શ્રી ગુરુદેવ દત્ત · શ્રી રંગ અવધૂત સાહિત્ય સંગ્રહ
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Full-width quiet index strip -->
+          <div id="hero-meta-strip" class="index-strip" aria-label="Collection overview">
+            <div class="index-strip-item">
+              <span class="index-label">મુખ્ય ગ્રંથ</span>
+              <span class="index-value">શ્રીગુરુલીલામૃત</span>
+            </div>
+            <div class="index-strip-item">
+              <span class="index-label">કુલ ખંડ</span>
+              <span class="index-value tabular" id="stat-parts">૩ ખંડ</span>
+            </div>
+            <div class="index-strip-item">
+              <span class="index-label">ઉપલબ્ધ અધ્યાય</span>
+              <span class="index-value tabular" id="stat-chapters">૫૫ અધ્યાય</span>
+            </div>
+            <div class="index-strip-item">
+              <span class="index-label">સંકલિત દોહા</span>
+              <span class="index-value tabular" id="stat-dohas">૭,૨૪૪ દોહા</span>
+            </div>
           </div>
         </div>
-        <button id="close-sidebar-btn" class="icon-btn mobile-only" aria-label="Close navigation" title="Close">✕</button>
+      </section>
+
+      <!-- Featured Series: Shree Guruleelamrut (All 3 Parts) -->
+      <section id="granths" class="home-section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">ગ્રંથમાળા</p>
+              <h2 class="section-title">શ્રીગુરુલીલામૃત</h2>
+            </div>
+            <p class="section-note">
+              ત્રણ ખંડોમાં વિભાજિત આ પવિત્ર ગ્રંથમાં જ્ઞાન, કર્મ અને ઉપાસનાનો સમન્વય છે. અહીં પ્રત્યેક ખંડ ક્રમશઃ પ્રકાશિત કરવામાં આવશે.
+            </p>
+          </div>
+
+          <div id="series-grid" class="catalog-grid"></div>
+        </div>
+      </section>
+
+      <!-- Additional Sahitya (dynamically shown as more works are added to books.json) -->
+      <section id="more-sahitya" class="home-section hidden">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">અન્ય સાહિત્ય</p>
+              <h2 class="section-title">વધુ રચનાઓ</h2>
+            </div>
+            <p class="section-note">
+              પૂજ્ય શ્રી રંગ અવધૂત ગુરુ મહારાજનાં અન્ય ગ્રંથો, સ્તોત્રો અને ભજનસંગ્રહો.
+            </p>
+          </div>
+
+          <div id="other-books-list" class="archive-list"></div>
+        </div>
+      </section>
+
+      <!-- Daily Doha Reflection -->
+      <section id="daily-doha" class="home-section home-section-tinted">
+        <div class="container">
+          <div class="doha-feature">
+            <p class="section-kicker centered">આજનો દોહો</p>
+            <blockquote class="doha-feature-quote">
+              <div id="daily-doha-lines" class="doha-feature-lines">લોડ થઈ રહ્યું છે...</div>
+            </blockquote>
+            <p id="daily-doha-citation" class="doha-feature-citation"></p>
+            <div id="daily-doha-meanings" class="doha-feature-meanings hidden"></div>
+            <div class="doha-feature-actions">
+              <button id="daily-read-btn" type="button" class="btn-secondary">અધ્યાયમાં વાંચો</button>
+              <button id="daily-next-btn" type="button" class="btn-ghost">
+                <span data-icon="refresh" aria-hidden="true"></span>
+                <span>બીજો દોહો</span>
+              </button>
+              <button id="daily-copy-btn" type="button" class="btn-ghost">
+                <span data-icon="copy" aria-hidden="true"></span>
+                <span>કોપી કરો</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Saved Bookmarks & Continue Reading -->
+      <section id="saved" class="home-section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">તમારું વાંચન</p>
+              <h2 class="section-title">સાચવેલા બુકમાર્ક</h2>
+            </div>
+            <p id="saved-summary" class="section-note"></p>
+          </div>
+
+          <div id="home-continue-strip" class="continue-row hidden"></div>
+          <div id="home-bookmarks-list" class="saved-grid"></div>
+        </div>
+      </section>
+
+      <!-- About Maharajshree & Archive Vision -->
+      <section id="about" class="home-section home-section-bordered">
+        <div class="container">
+          <div class="about-grid">
+            <div class="about-lead">
+              <p class="section-kicker">ગુરુદેવ પરિચય</p>
+              <h2 class="section-title">દત્તાવતારી સંત પૂજ્ય શ્રી રંગ અવધૂત ગુરુ મહારાજ</h2>
+              <p class="about-dates tabular">૧૮૯૮ – ૧૯૬૮ · નારેશ્વર, ગુજરાત</p>
+            </div>
+            <div class="about-body">
+              <p>
+                નર્મદા તટે સ્થિત પવિત્ર નારેશ્વર ધામના તપસ્વી સંત પૂજ્ય શ્રી રંગ અવધૂત મહારાજ (પાંડુરંગ વિઠ્ઠલ વળામે)એ શ્રી દત્તસંપ્રદાયના જ્ઞાન, કર્મ અને ઉપાસનાના ગૂઢ સિદ્ધાંતોને સરળ ગુજરાતી અને સંસ્કૃત ભાષામાં રજૂ કર્યા છે.
+              </p>
+              <p>
+                આ ડિજિટલ સંગ્રહનો ઉદ્દેશ્ય કોઈ એક પુસ્તક સુધી સીમિત નથી — શ્રીગુરુલીલામૃતના ત્રણેય ખંડો (જ્ઞાનકાંડ, કર્મકાંડ અને ઉપાસનાકાંડ) બાદ પૂજ્ય ગુરુ મહારાજનાં તમામ ઉપલબ્ધ સાહિત્યો અહીં ક્રમશઃ સંકલિત કરવામાં આવશે, જેથી ભાવિકો શાંતિથી વાંચન, મનન અને શોધ કરી શકે.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container site-footer-inner">
+        <div class="footer-brand-block">
+          <p class="footer-invocation">અવધૂત ચિંતન શ્રી ગુરુદેવ દત્ત</p>
+          <p class="footer-sub">શ્રી રંગ અવધૂત સાહિત્ય · પૂજ્ય ગુરુ મહારાજના સાહિત્યનો શાંત ડિજિટલ સંગ્રહ</p>
+        </div>
+
+        <div class="footer-controls">
+          <div class="theme-segmented" role="group" aria-label="Reading theme">
+            <button type="button" class="seg-btn" data-set-theme="warm">હૂંફાળું</button>
+            <button type="button" class="seg-btn" data-set-theme="light">પ્રકાશ</button>
+            <button type="button" class="seg-btn" data-set-theme="dark">સાંધ્ય</button>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- READER VIEW: Distraction-Free Sacred Reading Canvas -->
+  <div id="reader-view" class="reader-view hidden">
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <aside id="sidebar" class="sidebar" aria-label="Chapter Navigation">
+      <div class="sidebar-top">
+        <button id="back-to-home-btn" type="button" class="sidebar-home-link">
+          <span data-icon="arrowLeft" aria-hidden="true"></span>
+          <span>સાહિત્ય સૂચિ</span>
+        </button>
+        <button id="close-sidebar-btn" type="button" class="icon-btn mobile-only" aria-label="Close navigation" title="Close"></button>
       </div>
 
-      <!-- Book selector (supports multiple JSON books placed in data/ or loaded via folder picker) -->
-      <div class="sidebar-section book-selector-box">
-        <label for="book-select" class="section-label">પુસ્તક / Book</label>
-        <div class="book-select-row">
-          <select id="book-select" class="select-input" aria-label="Select book"></select>
-        </div>
-        <div class="folder-actions">
-          <label class="secondary-btn file-btn" title="Open a local folder containing JSON books">
-            <span>📁 Open Folder</span>
-            <input id="folder-input" type="file" webkitdirectory directory multiple accept=".json" hidden />
-          </label>
-          <label class="secondary-btn file-btn" title="Open one or more JSON book files">
-            <span>📄 Add JSON</span>
-            <input id="file-input" type="file" multiple accept=".json" hidden />
-          </label>
-        </div>
+      <div class="sidebar-book-meta">
+        <h2 id="book-title-sidebar" class="sidebar-book-title">શ્રીગુરુલીલામૃત</h2>
+        <p id="book-subtitle-sidebar" class="sidebar-book-subtitle"></p>
       </div>
 
-      <!-- Sidebar tabs -->
+      <!-- Book switcher shown only when 2+ books are available -->
+      <div id="book-selector-box" class="sidebar-book-select hidden">
+        <label for="book-select" class="sr-only">પુસ્તક પસંદ કરો</label>
+        <select id="book-select" class="select-input" aria-label="Select volume"></select>
+      </div>
+
       <div class="sidebar-tabs" role="tablist">
-        <button class="tab-btn active" data-tab="toc" role="tab" aria-selected="true">અનુક્રમણિકા</button>
-        <button class="tab-btn" data-tab="bookmarks" role="tab" aria-selected="false">બુકમાર્ક <span id="bookmark-count" class="badge">0</span></button>
+        <button type="button" class="tab-btn active" data-tab="toc" role="tab" aria-selected="true">અનુક્રમણિકા</button>
+        <button type="button" class="tab-btn" data-tab="bookmarks" role="tab" aria-selected="false">
+          બુકમાર્ક <span id="bookmark-count" class="tab-count tabular">0</span>
+        </button>
+      </div>
+
+      <div id="toc-filter-wrap" class="toc-filter-wrap">
+        <input id="toc-filter-input" type="search" placeholder="અધ્યાય અથવા શીર્ષક શોધો..." autocomplete="off" aria-label="Filter chapters" />
       </div>
 
       <nav id="toc-panel" class="sidebar-nav" role="tabpanel"></nav>
       <div id="bookmarks-panel" class="sidebar-nav hidden" role="tabpanel"></div>
     </aside>
 
-    <!-- Main Area -->
-    <div class="main-column">
-      <!-- Top Reading Toolbar -->
-      <header class="topbar">
-        <div class="topbar-left">
-          <button id="menu-btn" class="icon-btn" aria-label="Toggle navigation" title="Menu">☰</button>
+    <div class="reader-column">
+      <header class="reader-topbar">
+        <div class="reader-topbar-left">
+          <button id="menu-btn" type="button" class="icon-btn" aria-label="Toggle chapter list" title="અનુક્રમણિકા (B)"></button>
+          <button id="topbar-home-btn" type="button" class="topbar-home-btn mobile-only" aria-label="Home">
+            <span data-icon="arrowLeft" aria-hidden="true"></span>
+          </button>
           <div class="current-location">
             <span id="current-section-label" class="current-section-label">શ્રીગુરુલીલામૃત</span>
           </div>
         </div>
 
-        <div class="topbar-right">
-          <button id="search-open-btn" class="tool-btn" title="Search book (/)">
-            <span aria-hidden="true">🔍</span>
+        <div class="reader-topbar-right">
+          <button id="search-open-btn" type="button" class="tool-btn" title="સાહિત્યમાં શોધો (/)" aria-label="Search">
+            <span data-icon="search" aria-hidden="true"></span>
             <span class="hide-sm">શોધો</span>
           </button>
 
-          <button id="footnotes-toggle-btn" class="tool-btn active" title="Toggle inline word meanings">
-            <span aria-hidden="true">અર્થ</span>
+          <button id="footnotes-toggle-btn" type="button" class="tool-btn active" title="શબ્દાર્થ બતાવો / છુપાવો">
+            <span>અર્થ</span>
           </button>
 
-          <div class="font-controls" aria-label="Font size controls">
-            <button id="font-dec-btn" class="icon-btn" title="Decrease font size">A−</button>
-            <button id="font-inc-btn" class="icon-btn" title="Increase font size">A+</button>
+          <div class="font-controls" role="group" aria-label="Font size controls">
+            <button id="font-dec-btn" type="button" class="icon-btn font-btn" title="અક્ષર નાના કરો">A−</button>
+            <button id="font-inc-btn" type="button" class="icon-btn font-btn" title="અક્ષર મોટા કરો">A+</button>
           </div>
 
-          <button id="theme-toggle-btn" class="icon-btn" title="Switch reading theme" aria-label="Switch theme">◐</button>
+          <button id="theme-toggle-btn" type="button" class="icon-btn" title="વાંચન થીમ બદલો" aria-label="Switch reading theme"></button>
         </div>
       </header>
 
-      <!-- Reading Progress Bar -->
       <div class="progress-track" aria-hidden="true">
         <div id="progress-bar" class="progress-bar"></div>
       </div>
 
-      <!-- Content Reader Canvas -->
-      <main id="reader" class="reader" tabindex="-1">
+      <main id="reader" class="reader-canvas" tabindex="-1">
         <div id="loader" class="state-card">
           <div class="spinner" aria-hidden="true"></div>
-          <p>પુસ્તક લોડ થઈ રહ્યું છે...</p>
+          <p>ગ્રંથ લોડ થઈ રહ્યો છે...</p>
         </div>
 
-        <div id="fallback-loader" class="state-card hidden">
-          <h2>લોકલ ફાઇલ પસંદ કરો</h2>
-          <p>બ્રાઉઝર સીધી <code>file://</code> માંથી JSON લોડ ન કરવા દે તો નીચેથી <code>data/</code> ફોલ્ડર અથવા <code>gyankand.json</code> પસંદ કરો, અથવા ટર્મિનલમાં <code>python3 serve.py</code> ચલાવો.</p>
-          <div class="fallback-actions">
-            <label class="primary-btn file-btn">
-              <span>📁 data/ ફોલ્ડર ખોલો</span>
-              <input id="fallback-folder-input" type="file" webkitdirectory directory multiple accept=".json" hidden />
-            </label>
-            <label class="secondary-btn file-btn">
-              <span>📄 JSON ફાઇલ પસંદ કરો</span>
-              <input id="fallback-file-input" type="file" multiple accept=".json" hidden />
-            </label>
+        <div id="error-state" class="state-card hidden">
+          <h2>સામગ્રી લોડ કરવામાં મુશ્કેલી</h2>
+          <p id="error-message">હાલમાં આ ખંડ ઉપલબ્ધ થઈ શક્યો નથી. કૃપા કરીને થોડી વાર પછી ફરી પ્રયાસ કરો.</p>
+          <div class="state-actions">
+            <button id="error-home-btn" type="button" class="btn-primary">સાહિત્ય સૂચિ પર પાછા જાઓ</button>
           </div>
         </div>
 
         <article id="chapter-view" class="chapter-view hidden"></article>
 
         <footer id="chapter-footer" class="chapter-footer hidden">
-          <button id="prev-chapter-btn" class="nav-btn">← પાછળ</button>
-          <span id="footer-indicator" class="footer-indicator"></span>
-          <button id="next-chapter-btn" class="nav-btn">આગળ →</button>
+          <button id="prev-chapter-btn" type="button" class="chapter-nav-btn chapter-nav-prev">
+            <span class="chapter-nav-dir">← પાછળ</span>
+            <span id="prev-chapter-label" class="chapter-nav-title"></span>
+          </button>
+          <span id="footer-indicator" class="footer-indicator tabular"></span>
+          <button id="next-chapter-btn" type="button" class="chapter-nav-btn chapter-nav-next">
+            <span class="chapter-nav-dir">આગળ →</span>
+            <span id="next-chapter-label" class="chapter-nav-title"></span>
+          </button>
         </footer>
       </main>
     </div>
   </div>
 
-  <!-- Search Modal -->
+  <!-- Global Search Modal -->
   <div id="search-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="search-modal-title">
     <div class="modal-backdrop" id="search-backdrop"></div>
     <div class="modal-dialog">
       <div class="modal-header">
-        <h2 id="search-modal-title">ગ્રંથમાં શોધો</h2>
-        <button id="search-close-btn" class="icon-btn" aria-label="Close search">✕</button>
+        <h2 id="search-modal-title">સાહિત્યમાં શોધો</h2>
+        <button id="search-close-btn" type="button" class="icon-btn" aria-label="Close search"></button>
       </div>
       <div class="search-input-wrap">
-        <input id="search-input" type="search" placeholder="શબ્દ, દોહા નંબર, અધ્યાય અથવા અર્થ શોધો..." autocomplete="off" />
+        <input
+          id="search-input"
+          type="search"
+          placeholder="ગુજરાતી, સંદર્ભ (15:107) અથવા English માં લખો (જેમ કે shree guruleelamrut, gyankand)..."
+          autocomplete="off"
+        />
       </div>
-      <div id="search-meta" class="search-meta"></div>
+      <div id="search-meta" class="search-meta">ગુજરાતી અથવા English ઉચ્ચારમાં શબ્દ, અધ્યાય કે દોહા નંબર લખો.</div>
       <div id="search-results" class="search-results"></div>
     </div>
   </div>
@@ -142,6 +334,6 @@
   <!-- Toast notification -->
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-  <script src="app.js"></script>
+  <script src="/app.js"></script>
 </body>
 </html>

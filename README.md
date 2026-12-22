@@ -1,51 +1,32 @@
-# Granth Reader (શ્રીગુરુલીલામૃત વાચક)
+# શ્રી રંગ અવધૂત સાહિત્ય (Shree Rang Avdhoot Sahitya)
 
-A lightweight, zero-build, mobile-friendly web reader for structured Gujarati / Sanskrit / Hindi JSON books extracted from scanned granths.
+દત્તાવતારી સંત પૂજ્ય શ્રી રંગ અવધૂત ગુરુ મહારાજના સમગ્ર સાહિત્યનો શાંત, સુવ્યવસ્થિત અને આધુનિક ડિજિટલ સંગ્રહ.
 
 ## Folder Structure
 
 ```text
-granth-reader/
-├── index.html          # Reader layout
-├── styles.css          # Parchment / Light / Dark themes & Gujarati serif typography
-├── app.js              # TOC, search, bookmarks, footnotes, folder loader
-├── serve.py            # Optional zero-dependency local web server
-├── README.md
+├── index.html          # Home library catalog & reading interface
+├── styles.css          # Editorial typography, Warm / Light / Dark themes
+├── app.js              # Routing, library catalog, daily doha, search & bookmarks
+├── server.js           # Node/Express server for data & editorial assets
+├── public/assets/      # Editorial photography & volume cover artwork
 └── data/
-    ├── books.json      # Book manifest (add more books here)
-    └── gyankand.json
+    ├── books.json      # Master sahitya catalog manifest
+    ├── gyankand.json   # Shree Guruleelamrut — Gnaan Kaand (Adhyay 1–55 + Aartis)
+    ├── karmakand.json  # Shree Guruleelamrut — Karma Kaand (Adhyay 56–105 + Aartis & Ashtakam)
+    └── upasanakand.json # Shree Guruleelamrut — Upasana Kaand (Adhyay 106–148 + Parishishtha & Fatko)
 ```
 
-## How to Run Locally
+## Adding New Volumes or Sahitya
 
-### Option 1: Using Python (Recommended)
-```bash
-python3 serve.py
-```
-This opens `http://127.0.0.1:8080/` in your browser and automatically loads every book listed in `data/books.json`.
+1. Place the structured JSON dataset into `data/` (for example, `data/karmakand.json` or `data/upasanakand.json`).
+2. Update the matching entry in `data/books.json` (set `"status": "available"`, add `"path"`, `"chapters_count"`, and `"dohas_count"`), or append a new entry for additional works by Shree Rang Avdhoot Guru Maharaj.
+3. Reload the site — the new work automatically appears on the home catalog and in global search.
 
-### Option 2: Direct Open (No Server)
-Open `index.html` directly in Chrome, Edge, or Firefox, then click **Open Folder** and select the `data/` folder (or **Add JSON** to pick individual book files).
+## Highlights
 
-## Adding More Books
-
-1. Drop your new JSON file (same schema) into the `data/` folder (e.g., `karmakand.json`).
-2. Add an entry to `data/books.json`:
-   ```json
-   {
-     "id": "karmakand",
-     "title": "શ્રીગુરુલીલામૃત (કર્મકાંડ)",
-     "author": "રંગ અવધૂત",
-     "language": "Gujarati, Sanskrit",
-     "path": "data/karmakand.json"
-   }
-   ```
-3. Refresh the reader and switch between books using the dropdown in the sidebar.
-
-## Features
-- **Front Matter + Chapters TOC**: Single-block *Prastavna*, publisher info, dedication, TOC, and all 55 Adhyays of Gnaan Kaand (plus closing Aartis).
-- **Inline Word Meanings (`અર્થ`)**: Toggleable footnote strips directly below each doha.
-- **Full-Text Search (`/`)**: Search across Gujarati verses, doha numbers, bhajans, and footnote meanings.
-- **Bookmarks & Reading Progress**: Saved locally in your browser (`localStorage`).
-- **Themes & Typography**: Switch between Parchment, Light, and Dark modes, plus adjustable font size (`A−` / `A+`).
-- **Keyboard Shortcuts**: `←` / `→` for previous/next chapter, `/` for search, `Esc` to close dialogs.
+- **Sahitya Library Home**: Curated catalog featuring all three parts of *Shree Guruleelamrut* alongside room for the full future collection.
+- **Daily Doha (`આજનો દોહો`)**: Displays a rotating authentic verse each day with direct jump-to-context and copy-with-citation actions.
+- **Full-Text Search (`/`)**: Instant search across available works, chapters, exact references like `15:107`, dohas, word meanings, bhajans, geets, stotra, and aartis.
+- **Comfortable Reading**: Adjustable typography (`A−` / `A+`), toggleable inline word meanings (`અર્થ`), chapter filtering, focus mode, reading progress, and three curated themes (`Warm`, `Light`, `Dark`).
+- **Shareable Links & Bookmarks**: Hash-based chapter and verse URLs plus locally saved bookmarks and reading history.
