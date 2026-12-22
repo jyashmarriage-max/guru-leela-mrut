@@ -13,7 +13,7 @@ granth-reader/
 ├── README.md
 └── data/
     ├── books.json      # Book manifest (add more books here)
-    └── gyankand_1-77.json
+    └── gyankand.json
 ```
 
 ## How to Run Locally
@@ -43,7 +43,7 @@ Open `index.html` directly in Chrome, Edge, or Firefox, then click **Open Folder
 3. Refresh the reader and switch between books using the dropdown in the sidebar.
 
 ## Features
-- **Front Matter + Chapters TOC**: Single-block *Prastavna*, publisher info, dedication, TOC, and all 15 Adhyays.
+- **Front Matter + Chapters TOC**: Single-block *Prastavna*, publisher info, dedication, TOC, and all 55 Adhyays of Gnaan Kaand (plus closing Aartis).
 - **Inline Word Meanings (`અર્થ`)**: Toggleable footnote strips directly below each doha.
 - **Full-Text Search (`/`)**: Search across Gujarati verses, doha numbers, bhajans, and footnote meanings.
 - **Bookmarks & Reading Progress**: Saved locally in your browser (`localStorage`).

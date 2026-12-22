@@ -647,6 +647,39 @@ body.hide-footnotes .footnotes-strip {
   border-bottom: 1px solid var(--border);
 }
 
+.stotra-verse {
+  margin-bottom: 10px;
+}
+
+.poetic-footnotes {
+  margin-top: 14px;
+}
+
+/* Missing-section editorial note */
+.missing-note {
+  margin: 18px 0;
+  padding: 14px 16px;
+  border: 1px dashed var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.missing-note strong {
+  display: block;
+  font-size: 13px;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.missing-note p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
 /* Front Matter Prose */
 .prose-card {
   background: var(--bg-elevated);

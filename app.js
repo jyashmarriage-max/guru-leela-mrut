@@ -294,11 +294,24 @@
       const ch = state.bookData.chapters[section.index];
       const dohaCount = (ch.content || []).filter((b) => b.type === "doha").length;
       const bhajanCount = (ch.content || []).filter((b) => b.type === "bhajan" || b.type === "geet").length;
-      const hasColophon = (ch.content || []).some((b) => b.type === "colophon");
+      const stotraCount = (ch.content || []).filter((b) => b.type === "stotra").length;
+      const aartiCount = (ch.content || []).filter((b) => b.type === "aarti").length;
       const metaParts = [];
-      if (dohaCount) metaParts.push(`દોહરા: ${dohaCount}`);
+      if (dohaCount) {
+        metaParts.push(ch.total_dohas && ch.total_dohas !== dohaCount
+          ? `દોહરા: ${dohaCount} / ${ch.total_dohas}`
+          : `દોહરા: ${dohaCount}`);
+      }
       if (bhajanCount) metaParts.push(`ગીત/ભજન: ${bhajanCount}`);
-      if (!hasColophon && ch.adhyay === 15) metaParts.push("અપૂર્ણ (PDF પૃષ્ઠ 77 સુધી)");
+      if (stotraCount) metaParts.push(`સ્તોત્ર: ${stotraCount}`);
+      if (aartiCount) metaParts.push(`આરતી: ${aartiCount}`);
+
+      const renderFootnotes = (footnotes, extraClass = "") =>
+        (footnotes && footnotes.length)
+          ? `<div class="footnotes-strip${extraClass ? " " + extraClass : ""}">${footnotes.map((fn) =>
+              `<span class="fn-chip"><span class="fn-word">${escapeHtml(fn.word)}</span>: ${escapeHtml(fn.meaning)}</span>`
+            ).join("")}</div>`
+          : "";
 
       html.push(`
         <div class="chapter-header">
@@ -312,11 +325,6 @@
         if (block.type === "doha") {
           const saved = isBookmarked(section.key, block.number);
           const linesHtml = (block.lines || []).map((l) => `<p class="doha-line">${escapeHtml(l)}</p>`).join("");
-          const fnHtml = (block.footnotes && block.footnotes.length)
-            ? `<div class="footnotes-strip">${block.footnotes.map((fn) =>
-                `<span class="fn-chip"><span class="fn-word">${escapeHtml(fn.word)}</span>: ${escapeHtml(fn.meaning)}</span>`
-              ).join("")}</div>`
-            : "";
           html.push(`
             <section class="doha-block" id="doha-${escapeHtml(block.number)}" data-doha="${escapeHtml(block.number)}">
               <div class="doha-row">
@@ -326,32 +334,47 @@
                   <button class="bm-btn${saved ? " saved" : ""}" data-bm-doha="${escapeHtml(block.number)}" title="Bookmark verse">${saved ? "★" : "☆"}</button>
                 </div>
               </div>
-              ${fnHtml}
+              ${renderFootnotes(block.footnotes)}
             </section>
           `);
-        } else if (block.type === "bhajan" || block.type === "aarti" || block.type === "geet" || block.type === "pad") {
-          const lines = Array.isArray(block.text) ? block.text : String(block.text || "").split("\n");
-          const fnHtml = (block.footnotes && block.footnotes.length)
-            ? `<div class="footnotes-strip" style="margin-top:14px">${block.footnotes.map((fn) =>
-                `<span class="fn-chip"><span class="fn-word">${escapeHtml(fn.word)}</span>: ${escapeHtml(fn.meaning)}</span>`
-              ).join("")}</div>`
-            : "";
+        } else if (block.type === "shloka") {
+          const lines = Array.isArray(block.lines)
+            ? block.lines
+            : (Array.isArray(block.text) ? block.text : String(block.text || "").split("\n"));
           html.push(`
             <section class="poetic-card">
               ${block.title ? `<h3 class="poetic-title">${escapeHtml(block.title)}</h3>` : ""}
               <div class="poetic-lines">${lines.map((l) => `<p>${escapeHtml(l)}</p>`).join("")}</div>
-              ${fnHtml}
+              ${renderFootnotes(block.footnotes, "poetic-footnotes")}
+            </section>
+          `);
+        } else if (block.type === "bhajan" || block.type === "aarti" || block.type === "geet" || block.type === "pad") {
+          const sourceLines = Array.isArray(block.lines) && block.lines.length ? block.lines : block.text;
+          const lines = Array.isArray(sourceLines) ? sourceLines : String(sourceLines || "").split("\n");
+          html.push(`
+            <section class="poetic-card">
+              ${block.title ? `<h3 class="poetic-title">${escapeHtml(block.title)}</h3>` : ""}
+              <div class="poetic-lines">${lines.map((l) => `<p>${escapeHtml(l)}</p>`).join("")}</div>
+              ${renderFootnotes(block.footnotes, "poetic-footnotes")}
             </section>
           `);
         } else if (block.type === "stotra") {
           const versesHtml = (block.verses || []).map((v) =>
-            `<div style="margin-bottom:10px">${(v.lines || []).map((l) => `<p>${escapeHtml(l)}</p>`).join("")}</div>`
+            `<div class="stotra-verse">${(v.lines || []).map((l) => `<p>${escapeHtml(l)}</p>`).join("")}</div>`
           ).join("");
           html.push(`
             <section class="poetic-card">
               ${block.title ? `<h3 class="poetic-title">${escapeHtml(block.title)}</h3>` : ""}
               <div class="poetic-lines">${versesHtml}</div>
+              ${renderFootnotes(block.footnotes, "poetic-footnotes")}
             </section>
+          `);
+        } else if (block.type === "note") {
+          html.push(`
+            <aside class="missing-note" role="note">
+              ${block.title ? `<strong>${escapeHtml(block.title)}</strong>` : ""}
+              <p>${escapeHtml(block.text || "")}</p>
+            </aside>
           `);
         } else if (block.type === "prose") {
           const text = Array.isArray(block.text) ? block.text.join("\n") : String(block.text || "");
@@ -548,10 +571,47 @@
               snippet: joined.toLowerCase().includes(qLower) || numMatch ? joined : fnText
             });
           }
-        } else if (block.type === "bhajan" || block.type === "geet" || block.type === "aarti") {
-          const joined = (Array.isArray(block.text) ? block.text : [block.text]).join(" / ");
+        } else if (block.type === "bhajan" || block.type === "geet" || block.type === "aarti" || block.type === "pad" || block.type === "shloka") {
+          const sourceLines = Array.isArray(block.lines) && block.lines.length ? block.lines : block.text;
+          const joined = (Array.isArray(sourceLines) ? sourceLines : [sourceLines || ""]).join(" / ");
+          const fnText = (block.footnotes || []).map((f) => `${f.word}: ${f.meaning}`).join(" ");
+          const labelMap = { bhajan: "ભજન", geet: "ગીત", aarti: "આરતી", pad: "પદ", shloka: "શ્લોક" };
+          if (
+            joined.toLowerCase().includes(qLower) ||
+            fnText.toLowerCase().includes(qLower) ||
+            (block.title || "").toLowerCase().includes(qLower)
+          ) {
+            hits.push({
+              sIdx,
+              anchorId: null,
+              where: `${chLabel} • ${block.title || labelMap[block.type] || "ભજન/ગીત"}`,
+              snippet: joined.toLowerCase().includes(qLower) ? joined.slice(0, 160) : (fnText || joined).slice(0, 160)
+            });
+          }
+        } else if (block.type === "stotra") {
+          const joined = (block.verses || []).flatMap((v) => v.lines || []).join(" / ");
+          const fnText = (block.footnotes || []).map((f) => `${f.word}: ${f.meaning}`).join(" ");
+          if (
+            joined.toLowerCase().includes(qLower) ||
+            fnText.toLowerCase().includes(qLower) ||
+            (block.title || "").toLowerCase().includes(qLower)
+          ) {
+            hits.push({
+              sIdx,
+              anchorId: null,
+              where: `${chLabel} • ${block.title || "સ્તોત્ર"}`,
+              snippet: joined.toLowerCase().includes(qLower) ? joined.slice(0, 160) : (fnText || joined).slice(0, 160)
+            });
+          }
+        } else if (block.type === "prose" || block.type === "colophon") {
+          const joined = (Array.isArray(block.text) ? block.text : [block.text || ""]).join(" ");
           if (joined.toLowerCase().includes(qLower) || (block.title || "").toLowerCase().includes(qLower)) {
-            hits.push({ sIdx, anchorId: null, where: `${chLabel} • ${block.title || "ભજન/ગીત"}`, snippet: joined.slice(0, 160) });
+            hits.push({
+              sIdx,
+              anchorId: null,
+              where: `${chLabel} • ${block.title || (block.type === "colophon" ? "સમાપ્તિ" : "નોંધ")}`,
+              snippet: joined.slice(0, 160)
+            });
           }
         }
       });
@@ -650,8 +710,21 @@
       state.books = await res.json();
       if (!state.books.length) throw new Error("Empty books manifest");
       const savedPos = loadJSON(STORAGE_KEYS.lastPosition, null);
-      const initialId = state.books.some((b) => b.id === savedPos?.bookId)
-        ? savedPos.bookId
+      // Migrate legacy split-file book ID ("gyankand_1-77") to unified "gyankand"
+      if (state.bookmarks.some((b) => b.bookId === "gyankand_1-77") && state.books.some((b) => b.id === "gyankand")) {
+        state.bookmarks = state.bookmarks.map((b) =>
+          b.bookId === "gyankand_1-77"
+            ? { ...b, bookId: "gyankand", id: b.id.replace(/^gyankand_1-77::/, "gyankand::") }
+            : b
+        );
+        localStorage.setItem(STORAGE_KEYS.bookmarks, JSON.stringify(state.bookmarks));
+      }
+      const savedBookId = savedPos?.bookId === "gyankand_1-77" ? "gyankand" : savedPos?.bookId;
+      if (savedPos && savedBookId !== savedPos.bookId && state.books.some((b) => b.id === savedBookId)) {
+        localStorage.setItem(STORAGE_KEYS.lastPosition, JSON.stringify({ ...savedPos, bookId: savedBookId }));
+      }
+      const initialId = state.books.some((b) => b.id === savedBookId)
+        ? savedBookId
         : state.books[0].id;
       await selectBookById(initialId);
     } catch (err) {
